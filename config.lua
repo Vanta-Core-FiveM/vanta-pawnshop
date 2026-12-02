@@ -1,4 +1,7 @@
-Config = {}
+Config = Config or {}
+
+-- vanta-target is the default; set the UseTarget convar to false for [E] prompts instead.
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing'
 
 Config.PawnLocation = {
     [1] = {
@@ -6,111 +9,15 @@ Config.PawnLocation = {
         length = 1.5,
         width = 1.8,
         heading = 207.0,
-        debugPoly = false,
-        minZ = 100.97,
-        maxZ = 105.42,
-        distance = 3.0
+        distance = 3.0,
     },
 }
+Config.ServerDistance = 4.0 -- how close (m) to a pawn counter the server wants you for every sale, melt and pickup
 
-Config.BankMoney = false -- Set to true if you want the money to go into the players bank
-Config.UseTimes = false  -- Set to false if you want the pawnshop open 24/7
-Config.TimeOpen = 7      -- Opening Time
-Config.TimeClosed = 17   -- Closing Time
-Config.SendMeltingEmail = true
+Config.BankMoney = false -- true: sales are paid into the bank instead of cash
+Config.UseTimes = false  -- false: open 24/7. Hours use the in-game clock from vanta-weathersync (open when it isn't running)
+Config.TimeOpen = 7      -- opening hour
+Config.TimeClosed = 17   -- closing hour (open until it ends: 17 means until 17:59)
+Config.SendMeltingText = true -- text the player (vanta-phone) when their melt is done; otherwise a notification
 
-Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
-
-Config.PawnItems = {
-    [1] = {
-        item = 'goldchain',
-        price = math.random(50, 100)
-    },
-    [2] = {
-        item = 'diamond_ring',
-        price = math.random(50, 100)
-    },
-    [3] = {
-        item = 'rolex',
-        price = math.random(50, 100)
-    },
-    [4] = {
-        item = 'tenkgoldchain',
-        price = math.random(50, 100)
-    },
-    [5] = {
-        item = 'tablet',
-        price = math.random(50, 100)
-    },
-    [6] = {
-        item = 'iphone',
-        price = math.random(50, 100)
-    },
-    [7] = {
-        item = 'samsungphone',
-        price = math.random(50, 100)
-    },
-    [8] = {
-        item = 'laptop',
-        price = math.random(50, 100)
-    }
-}
-
-Config.MeltingItems = { -- meltTime is amount of time in minutes per item
-    [1] = {
-        item = 'goldchain',
-        rewards = {
-            [1] = {
-                item = 'goldbar',
-                amount = 2
-            }
-        },
-        meltTime = 0.15
-    },
-    [2] = {
-        item = 'diamond_ring',
-        rewards = {
-            [1] = {
-                item = 'diamond',
-                amount = 1
-            },
-            [2] = {
-                item = 'goldbar',
-                amount = 1
-            }
-        },
-        meltTime = 0.15
-    },
-    [3] = {
-        item = 'rolex',
-        rewards = {
-            [1] = {
-                item = 'diamond',
-                amount = 1
-            },
-            [2] = {
-                item = 'goldbar',
-                amount = 1
-            },
-            [3] = {
-                item = 'electronickit',
-                amount = 1
-            }
-        },
-        meltTime = 0.15
-    },
-    [4] = {
-        item = 'tenkgoldchain',
-        rewards = {
-            [1] = {
-                item = 'diamond',
-                amount = 5
-            },
-            [2] = {
-                item = 'goldbar',
-                amount = 1
-            }
-        },
-        meltTime = 0.15
-    },
-}
+-- What the pawnshop buys and melts (prices, rewards and times) is in server/config.lua (server only).

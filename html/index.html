@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vanta-pawnshop</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="pawn.css">
+</head>
+<body class="v-root">
+    <!-- The counter: what the pawnshop buys and melts, with the server's prices. Every button asks the server. -->
+    <div class="pawn is-hidden" id="pawn">
+        <div class="v-panel pawn__body">
+            <div class="pawn__head">
+                <span class="pawn__icon" id="pawnIcon"></span>
+                <div><strong id="pawnTitle">Pawn Shop</strong><small id="pawnSub"></small></div>
+                <button type="button" class="pawn__x" id="pawnClose" title="Close">×</button>
+            </div>
+            <div class="v-segmented pawn__tabs" role="tablist">
+                <button type="button" data-tab="sell" aria-pressed="true" id="tabSell">Sell Items</button>
+                <button type="button" data-tab="melt" aria-pressed="false" id="tabMelt">Melt Items</button>
+            </div>
+            <div class="pawn__status is-hidden" id="pawnStatus">
+                <span id="statusText"></span>
+                <button type="button" class="v-btn v-btn--primary is-hidden" id="pickup">Pickup</button>
+            </div>
+            <ul class="pawn__list" id="pawnList"></ul>
+            <p class="pawn__foot"><kbd class="v-kbd">Esc</kbd> to close</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
